@@ -1,0 +1,52 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проценты — практика</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}
+header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}
+main{max-width:900px;margin:0 auto;padding:18px}
+h2{font-size:20px;margin:24px 0 10px;color:#17697F}
+.fcard{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:16px;color:#17697F;margin:4px 0}
+.n{font-size:13px;color:#5b6b73}
+.q{font-size:15px;margin-bottom:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:7px 12px}
+button:hover{border-color:#B8471C;color:#B8471C}
+input{font:inherit;padding:8px 10px;border:1px solid #E4E0D6;border-radius:10px;background:#fff}
+.fb{font-size:14px;margin-top:8px;display:none;background:#f4f2ec;border-radius:8px;padding:8px 10px}.fb.show{display:block}
+.ok{color:#2E7D5B;font-weight:600}.bad{color:#B8471C;font-weight:600}
+.score{font-size:14px;color:#5b6b73;margin:6px 0 12px}.score b{color:#17262D}
+.note{font-size:14px;color:#5b6b73;background:#f4f2ec;border-radius:10px;padding:12px 14px;margin:14px 0;line-height:1.6}</style></head>
+<body><header><h1>Проценты — практика</h1><div class="sub">Скидки, наценка, сложные проценты: формулы + 8 задач с проверкой.</div></header>
+<main>
+<h2>Формулы</h2>
+<div class="fcard"><b>Процент от числа</b><div class="f">p% от X = X·p/100</div></div>
+<div class="fcard"><b>Скидка</b><div class="f">Цена со скидкой = Цена·(1 − p/100)</div><div class="n">Скидка 20% → умножь на 0,8</div></div>
+<div class="fcard"><b>Наценка</b><div class="f">Новая цена = Цена·(1 + p/100)</div></div>
+<div class="fcard"><b>Сложные проценты</b><div class="f">S = P·(1 + r/100)ⁿ</div><div class="n">P — вклад, r — ставка, n — число периодов</div></div>
+<h2>Задачи</h2>
+<div class="score">Решено: <b id="done">0</b> из 8</div>
+<div id="tasks"></div>
+</main>
+<script>
+var T=[
+ {q:'Товар стоил 2000 р, скидка 15%. Сколько стал стоить?',a:1700,u:'р',sol:'2000·0,85 = 1700 р.'},
+ {q:'Цена выросла с 500 до 600 р. На сколько процентов?',a:20,u:'%',sol:'(600−500)/500·100% = 20%.'},
+ {q:'15% от 400 — это сколько?',a:60,u:'',sol:'400·0,15 = 60.'},
+ {q:'Вклад 10000 р под 10% годовых на 2 года (сложный процент). Итог?',a:12100,u:'р',sol:'10000·1,1² = 10000·1,21 = 12100 р.'},
+ {q:'Товар подорожал на 10%, потом подешевел на 10%. Итог от начальной цены?',a:99,u:'%',sol:'1,1·0,9 = 0,99 → 99% (потеря 1%).'},
+ {q:'Сколько процентов составляет 12 от 48?',a:25,u:'%',sol:'12/48·100% = 25%.'},
+ {q:'Машинист traveling 120 км за 2 ч, потом 80 км за 1 ч. Средняя скорость?',a:100,u:'км/ч',sol:'(120+80)/(2+1) = 200/3 ≈ 66,7. Проверь: 200 км за 3 ч → 66,7 км/ч.'},
+ {q:'Число уменьшили на 25%, стало 300. Какое было?',a:400,u:'',sol:'300/0,75 = 400.'}
+];
+var done=0;
+var te=document.getElementById('tasks');
+T.forEach(function(t,i){
+ var d=document.createElement('div');d.className='fcard';
+ d.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div><div class="row"><input placeholder="ответ" size="8"><span style="color:#5b6b73;font-size:14px">'+t.u+'</span><button>Проверить</button><button class="sol">Решение</button></div><div class="fb"></div>';
+ var inp=d.querySelector('input'),fb=d.querySelector('.fb'),btns=d.querySelectorAll('button');
+ btns[0].onclick=function(){var v=parseFloat(inp.value.replace(',','.'));if(isNaN(v)){fb.textContent='Введи число.';fb.classList.add('show');return;}
+  if(Math.abs(v-t.a)<0.5){fb.innerHTML='<span class="ok">Верно!</span> '+t.sol;done++;document.getElementById('done').textContent=done;}
+  else{fb.innerHTML='<span class="bad">Неверно.</span> Правильный ответ: '+t.a+' '+t.u+'. '+t.sol;}
+  fb.classList.add('show');};
+ btns[1].onclick=function(){fb.innerHTML='<b>Решение.</b> '+t.sol;fb.classList.add('show');};
+ te.appendChild(d);
+});
+</script></body></html>
